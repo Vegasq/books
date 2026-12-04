@@ -59,7 +59,7 @@ Source pages use the numbering of the PDF or DjVu beginning at 1. Logical pages 
 | **sections** | Map each logical chapter-start page to its title. |
 | **labels** | Map logical pages to printed folio labels. |
 | **plates**, **documents**, **omit** | Full-page illustrations, full-page facsimiles alongside OCR, and pages kept only in the fixed-layout edition. |
-| **verse** | Logical pages whose verse should keep OCR line breaks. |
+| **verse** | Logical pages that keep OCR line breaks and use gaps between lines to group stanzas. |
 | **illustrations** | Figure entries per logical page. Set **box** for the picture, **ocr_below** to reread text below it, and optional **caption_box** or **caption** for selectable captions. |
 | **auto_figures** | Detect illustration regions automatically. Defaults to **true**. |
 | **auto_images** | Retain a full scan in the reflowable edition when very little text was detected. Defaults to **true**. |

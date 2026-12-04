@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from io import BytesIO
 import re
+from statistics import median
 from urllib.parse import urlsplit
 from uuid import NAMESPACE_URL, uuid5
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
@@ -118,15 +119,22 @@ def paragraphs(lines, words, lang):
 def text_blocks(lines, words, language, verse):
     if not verse:
         return [{"text": value, "marks": []} for _, value in paragraphs(lines, words, language)]
+    lines = [line for line in lines if line["text"].strip()]
+    if not lines:
+        return []
+    height = median(line["box"][3] - line["box"][1] for line in lines)
+    tops = [line["box"][1] for line in lines]
+    advances = [after - before for before, after in zip(tops, tops[1:])
+                if 0 < after - before <= 2.4 * height]
+    # Text recognition can assign each verse line to its own paragraph.
+    stanza_gap = max(1.9 * height, 1.5 * median(advances or [height]))
     groups = []
-    previous = None
-    for line in lines:
-        if not line["text"].strip():
-            continue
-        if line["paragraph"] != previous:
+    previous_top = None
+    for line, top in zip(lines, tops):
+        if previous_top is None or not 0 < top - previous_top <= stanza_gap:
             groups.append({"verse": [], "marks": []})
-            previous = line["paragraph"]
         groups[-1]["verse"].append(line["text"])
+        previous_top = top
     return groups
 
 

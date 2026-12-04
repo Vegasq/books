@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xml:lang="uk">
+  <id>https://github.com/Vegasq/books#opds</id>
+  <title>Українські книги</title>
+  <updated>2026-12-04T16:16:03Z</updated>
+  <link rel="self" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <entry>
+    <id>urn:uuid:3da4fbb3-a74e-5af1-aa24-31a545902e7a</id>
+    <title>УПА. Українська повстанська армія</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Микола Лебедь</name>
+    </author>
+    <summary type="text">Частина I. Німецька окупація України.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1946</dc:issued>
+    <link rel="alternate" href="https://github.com/vegasq/bucket/releases/tag/upa-1946" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/upa-1946.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/upa-1946.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/vegasq/bucket/releases/download/upa-1946/UPA-1946-proofread-with-guide.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/vegasq/bucket/releases/download/upa-1946/UPA-1946-proofread-with-guide.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/vegasq/bucket/releases/download/upa-1946/UPA-1946-facsimile-proofread-with-guide.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:f8d9c8f5-ae84-588b-a390-ce0ce7599776</id>
+    <title>Про що співають кобзарі</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Олекса Синявський</name>
+    </author>
+    <summary type="text">Про українські історичні думи.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1912</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/pro-shcho-spivaiut-kobzari-1912" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/pro-shcho-spivaiut-kobzari-1912.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/pro-shcho-spivaiut-kobzari-1912.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/pro-shcho-spivaiut-kobzari-1912/pro-shcho-spivaiut-kobzari-1912.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/pro-shcho-spivaiut-kobzari-1912/pro-shcho-spivaiut-kobzari-1912.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/pro-shcho-spivaiut-kobzari-1912/pro-shcho-spivaiut-kobzari-1912-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:0f906ec5-fc18-549c-a898-5a0aa93108ac</id>
+    <title>Історичні пісні українського народу</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Мирослав Січинський</name>
+    </author>
+    <summary type="text">Збірка історичних пісень.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1908</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/istorychni-pisni-1908" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/istorychni-pisni-1908.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/istorychni-pisni-1908.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/istorychni-pisni-1908/istorychni-pisni-1908.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/istorychni-pisni-1908/istorychni-pisni-1908.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/istorychni-pisni-1908/istorychni-pisni-1908-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:224c7877-8db3-5af2-9ce6-47e4ee4e5223</id>
+    <title>Яструби</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Іван Ковтун (Юрій Вухналь)</name>
+    </author>
+    <summary type="text">Роман Івана Ковтуна.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1929</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/yastruby-1929" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/yastruby-1929.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/yastruby-1929.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/yastruby-1929/yastruby-1929.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/yastruby-1929/yastruby-1929.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/yastruby-1929/yastruby-1929-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:86e52cfd-4115-592a-b2e6-ec46f147ad81</id>
+    <title>Шляхи під сонцем. 10 000 кілометрів</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Олександр Мар’ямов</name>
+    </author>
+    <summary type="text">Подорожні нариси з Ірану, Сванетії та Приазов’я.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1929</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/shliakhy-pid-sontsem-1929" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/shliakhy-pid-sontsem-1929.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/shliakhy-pid-sontsem-1929.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/shliakhy-pid-sontsem-1929/shliakhy-pid-sontsem-1929.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/shliakhy-pid-sontsem-1929/shliakhy-pid-sontsem-1929.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/shliakhy-pid-sontsem-1929/shliakhy-pid-sontsem-1929-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:b74d72e0-a1da-5700-ad29-d63cd0e67379</id>
+    <title>Антологія української поезії. Том 1</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Василь Атаманюк, Євген Плужник, Фелікс Якубовський (упорядники)</name>
+    </author>
+    <summary type="text">Том 1. Історична добірка поезії.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1930</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/antolohiia-poezii-1930-v1" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/antolohiia-poezii-1930-v1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/antolohiia-poezii-1930-v1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/antolohiia-poezii-1930-v1/antolohiia-poezii-1930-v1.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/antolohiia-poezii-1930-v1/antolohiia-poezii-1930-v1.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/antolohiia-poezii-1930-v1/antolohiia-poezii-1930-v1-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:16ec841d-17e6-56e9-82eb-63717796f2ea</id>
+    <title>Складка. Альманах. Випуск 1</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Володимир Александров (упорядник)</name>
+    </author>
+    <summary type="text">Літературний альманах. Випуск 1.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1887</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/skladka-1887" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/skladka-1887.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/skladka-1887.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/skladka-1887/skladka-1887.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/skladka-1887/skladka-1887.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/skladka-1887/skladka-1887-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:0c47df10-e07a-5547-9d09-48ba4e4245a6</id>
+    <title>Складка. Альманах. Випуск 2</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Володимир Александров (упорядник)</name>
+    </author>
+    <summary type="text">Літературний альманах. Випуск 2.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1893</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/skladka-1893" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/skladka-1893.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/skladka-1893.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/skladka-1893/skladka-1893.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/skladka-1893/skladka-1893.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/skladka-1893/skladka-1893-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:4408872e-5845-500c-9b64-2a5d7c509f69</id>
+    <title>Галичанин. Літературний збірник</title>
+    <updated>2026-12-04T16:16:03Z</updated>
+    <author>
+      <name>Яків Головацький, Богдан Дідицький (редактори)</name>
+    </author>
+    <summary type="text">Львівський літературний збірник.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1862</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/halychanyn-1862" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/halychanyn-1862.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/halychanyn-1862.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/halychanyn-1862/halychanyn-1862.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/halychanyn-1862/halychanyn-1862.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/halychanyn-1862/halychanyn-1862-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+</feed>

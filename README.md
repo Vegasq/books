@@ -4,6 +4,12 @@ Digitize scanned Ukrainian books as reflowable EPUB, FB2, and fixed-layout EPUB.
 
 [Книги](https://vegasq.github.io/books/#books) · [Український посібник](https://vegasq.github.io/books/#pipeline) · [English guide](https://vegasq.github.io/books/en.html#pipeline) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
 
+## OPDS catalog
+
+Add the [OPDS catalog](https://books.mkla.dev/opds.xml) to an ebook reader to browse the library and download EPUB and FB2 editions.
+
+After editing the book list in `docs/index.html`, run `python scripts/build_opds.py` with the pipeline dependencies installed. Commit the regenerated `docs/opds.xml` alongside the updated book list.
+
 ## Quick start
 
 Install Python 3.12, Tesseract and the Ukrainian language data. See [installation](SETUP.md) if the language model is missing or you need GPU OCR, DjVu support, or strict format checks.

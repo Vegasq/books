@@ -2,12 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xml:lang="uk">
   <id>https://github.com/Vegasq/books#opds</id>
   <title>Українські книги</title>
-  <updated>2026-12-04T16:16:03Z</updated>
+  <updated>2026-12-04T16:19:11Z</updated>
   <link rel="self" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
     <id>urn:uuid:3da4fbb3-a74e-5af1-aa24-31a545902e7a</id>
     <title>УПА. Українська повстанська армія</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Микола Лебедь</name>
     </author>
@@ -24,7 +25,7 @@
   <entry>
     <id>urn:uuid:f8d9c8f5-ae84-588b-a390-ce0ce7599776</id>
     <title>Про що співають кобзарі</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Олекса Синявський</name>
     </author>
@@ -41,7 +42,7 @@
   <entry>
     <id>urn:uuid:0f906ec5-fc18-549c-a898-5a0aa93108ac</id>
     <title>Історичні пісні українського народу</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Мирослав Січинський</name>
     </author>
@@ -58,7 +59,7 @@
   <entry>
     <id>urn:uuid:224c7877-8db3-5af2-9ce6-47e4ee4e5223</id>
     <title>Яструби</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Іван Ковтун (Юрій Вухналь)</name>
     </author>
@@ -75,7 +76,7 @@
   <entry>
     <id>urn:uuid:86e52cfd-4115-592a-b2e6-ec46f147ad81</id>
     <title>Шляхи під сонцем. 10 000 кілометрів</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Олександр Мар’ямов</name>
     </author>
@@ -92,7 +93,7 @@
   <entry>
     <id>urn:uuid:b74d72e0-a1da-5700-ad29-d63cd0e67379</id>
     <title>Антологія української поезії. Том 1</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Василь Атаманюк, Євген Плужник, Фелікс Якубовський (упорядники)</name>
     </author>
@@ -109,7 +110,7 @@
   <entry>
     <id>urn:uuid:16ec841d-17e6-56e9-82eb-63717796f2ea</id>
     <title>Складка. Альманах. Випуск 1</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Володимир Александров (упорядник)</name>
     </author>
@@ -126,7 +127,7 @@
   <entry>
     <id>urn:uuid:0c47df10-e07a-5547-9d09-48ba4e4245a6</id>
     <title>Складка. Альманах. Випуск 2</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Володимир Александров (упорядник)</name>
     </author>
@@ -143,7 +144,7 @@
   <entry>
     <id>urn:uuid:4408872e-5845-500c-9b64-2a5d7c509f69</id>
     <title>Галичанин. Літературний збірник</title>
-    <updated>2026-12-04T16:16:03Z</updated>
+    <updated>2026-12-04T16:19:11Z</updated>
     <author>
       <name>Яків Головацький, Богдан Дідицький (редактори)</name>
     </author>

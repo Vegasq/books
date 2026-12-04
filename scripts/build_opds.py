@@ -90,7 +90,8 @@ def catalog(updated):
     atom(feed, "id", CATALOG_ID)
     atom(feed, "title", TITLE)
     atom(feed, "updated", updated)
-    atom(feed, "link", rel="self", href="opds.xml", type=FEED_TYPE)
+    for relation in ("self", "start"):
+        atom(feed, "link", rel=relation, href=FEED.name, type=FEED_TYPE)
     seen = set()
     for book in books:
         add_book(feed, book, updated, seen)

@@ -220,6 +220,61 @@ p code { background: #eeeae0; padding: .06em .22em; }
   font-size: .93rem;
 }
 
+.site-nav [aria-current="page"] { font-weight: 700; }
+
+.studio-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  padding: clamp(2.2rem, 5.5vw, 4.25rem) 0 3.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-intro { max-width: 48ch; color: var(--muted); }
+.studio-features { margin: 1.5rem 0 0; padding-left: 1.2rem; }
+.studio-features li { margin-bottom: .8rem; }
+
+.studio-download {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+.studio-download h2 { font-size: 1.8rem; }
+.release-version { color: var(--muted); font-size: .94rem; }
+.release-note { color: var(--muted); font-size: .94rem; }
+.release-details { margin-top: 1.5rem; font-size: .94rem; }
+.release-details summary { cursor: pointer; color: var(--accent); }
+.release-details pre { font-size: .875rem; }
+.studio-steps { margin-top: 1.5rem; }
+
+.studio-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; }
+.studio-gallery figure { min-width: 0; margin: 0; }
+.studio-gallery img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.studio-gallery figcaption { margin-top: .65rem; color: var(--muted); }
+
+kbd {
+  padding: .1em .35em;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  white-space: nowrap;
+  font: inherit;
+  font-size: .92em;
+}
+
+@media (max-width: 52rem) {
+  .studio-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 38rem) {
   .wrap { width: calc(100% - 2rem); }
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Download CrossPoint Screen Studio for Mac. Crop, resize, and prepare e-ink sleep images, then export them to your reader's SD card.">
+    <title>CrossPoint Screen Studio — Ukrainian Books</title>
+    <link rel="stylesheet" href="./style.css?v=screen-studio-0.1.0">
+    <link rel="alternate" href="./screen-studio.html" hreflang="uk">
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a class="brand" href="./en.html">Ukrainian Books</a>
+      <nav class="site-nav" aria-label="Site sections">
+        <a href="./en.html#books">Books</a>
+        <a href="./en.html#pipeline">OCR pipeline guide</a>
+        <a href="./screen-studio-en.html" aria-current="page">Screen Studio</a>
+        <a class="language" href="./screen-studio.html" hreflang="uk" lang="uk">Українська</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="studio-hero" aria-labelledby="studio-title">
+        <div>
+          <p class="book-meta">A native Mac app for CrossPoint Reader</p>
+          <h1 id="studio-title">CrossPoint<br>Screen Studio</h1>
+          <p class="studio-intro">Turn your photos into sleep screens for your e-reader. Adjust the crop, see the e-ink finish, and export straight to a mounted SD card.</p>
+          <ul class="studio-features">
+            <li><strong>A photo sidebar.</strong> Browse a whole collection, use the arrow keys to select, and remove unwanted photos with Delete.</li>
+            <li><strong>Crop your way.</strong> Drag to pan, pinch to zoom, rotate, or enter the output dimensions. Each photo keeps its own crop during the session.</li>
+            <li><strong>Preview the e-ink finish.</strong> Adjust brightness and contrast; choose four grays or black and white, with optional dithering.</li>
+            <li><strong>Export one photo or the whole queue.</strong> BMP files go into <code>/sleep</code> on the card. Existing files are kept.</li>
+          </ul>
+        </div>
+        <aside class="studio-download" aria-labelledby="download-title">
+          <h2 id="download-title">Download for Mac</h2>
+          <p class="release-version">Version 0.1.0 · <time datetime="2026-12-04">December 4, 2026</time></p>
+          <p>macOS 13 or later<br>Apple Silicon and Intel</p>
+          <ul class="download-list">
+            <li><a href="./downloads/CrossPoint-Screen-Studio-0.1.0-macOS.zip" download>Download Mac app <span>ZIP · 305 KB</span></a></li>
+          </ul>
+          <p class="release-note">Community build, ad-hoc signed and not notarized by Apple. macOS may block the first launch. See <a href="https://support.apple.com/en-us/102445">Apple's guidance on opening downloaded apps</a>.</p>
+          <details class="release-details">
+            <summary>Verify the download</summary>
+            <p>Download the <a href="./downloads/CrossPoint-Screen-Studio-0.1.0-macOS.zip.sha256" download>SHA-256 checksum</a> and check it alongside the ZIP:</p>
+            <pre><code>shasum -a 256 -c CrossPoint-Screen-Studio-0.1.0-macOS.zip.sha256</code></pre>
+          </details>
+        </aside>
+      </section>
+
+      <section class="guide" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Inside the app</h2>
+        <p class="guide-intro">The photo sidebar, crop preview, and e-ink controls in version 0.1.0. Select a screenshot to see it full size.</p>
+        <div class="studio-gallery">
+          <figure>
+            <a href="./images/screen-studio-library.jpg" target="_blank" rel="noopener">
+              <img src="./images/screen-studio-library.jpg" width="2200" height="1614" alt="CrossPoint Screen Studio with a photo sidebar and full portrait preview" loading="lazy">
+            </a>
+            <figcaption>Browse your photos and preview the sleep screen.</figcaption>
+          </figure>
+          <figure>
+            <a href="./images/screen-studio-crop.jpg" target="_blank" rel="noopener">
+              <img src="./images/screen-studio-crop.jpg" width="2200" height="1614" alt="The portrait zoomed to 1.56 times with the four-gray palette selected" loading="lazy">
+            </a>
+            <figcaption>Move the crop, zoom in, and choose the grayscale finish.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="guide" aria-labelledby="install-title">
+        <h2 id="install-title">From Photos to your reader</h2>
+        <ol class="steps studio-steps">
+          <li>
+            <h3>Install and add photos</h3>
+            <p>Unzip the download, drag <strong>CrossPoint Screen Studio.app</strong> into <strong>Applications</strong>, and open it. Drag still images from Apple Photos or Finder onto the preview, or use <strong>Add photos</strong>.</p>
+          </li>
+          <li>
+            <h3>Frame each image</h3>
+            <p>Select a photo in the sidebar. Drag to position it; use the Zoom slider, pinch gesture, or <kbd>⌘+</kbd> / <kbd>⌘−</kbd> to zoom. <kbd>⌘0</kbd> resets zoom. The starting size is 480 × 800 pixels; enter your reader's portrait dimensions if different.</p>
+          </li>
+          <li>
+            <h3>Export to the SD card</h3>
+            <p>Choose the root of the mounted card, then click <strong>Export image to SD</strong> or <strong>Export all</strong>. Eject the card in Finder before putting it back in the reader.</p>
+          </li>
+          <li>
+            <h3>Enable rotating sleep images</h3>
+            <p>On the reader, select <strong>Settings → Display → Sleep Screen → Custom</strong>. Move a root-level <code>/sleep.bmp</code> elsewhere if present: it overrides the images in <code>/sleep</code>. Turn off <strong>Quick Resume (Timeout)</strong> if you also want custom images on automatic sleep.</p>
+          </li>
+        </ol>
+        <p class="guide-intro">Everything is processed on your Mac. Photos are not uploaded to a server. The queue and crop adjustments last for the current session; removing a queued photo keeps its original and any files already exported to the card.</p>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <a href="https://github.com/vegasq/books">Website source on GitHub</a>
+    </footer>
+  </body>
+</html>

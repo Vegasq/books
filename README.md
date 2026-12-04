@@ -2,7 +2,7 @@
 
 Digitize scanned Ukrainian books as reflowable EPUB, FB2, and fixed-layout EPUB. The pipeline prepares PDF and DjVu scans, recognizes text locally, crops illustrations, and lets you check historical spellings against the page. Its intermediate results are cached per book.
 
-[Український посібник](https://vegasq.github.io/books/) · [English guide](https://vegasq.github.io/books/en.html) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
+[Книги](https://vegasq.github.io/books/#books) · [Український посібник](https://vegasq.github.io/books/#pipeline) · [English guide](https://vegasq.github.io/books/en.html#pipeline) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
 
 ## Quick start
 

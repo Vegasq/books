@@ -1,0 +1,26 @@
+# Ukrainian Book OCR
+
+Digitize scanned Ukrainian books as reflowable EPUB, FB2, and fixed-layout EPUB. The pipeline prepares PDF and DjVu scans, recognizes text locally, crops illustrations, and lets you check historical spellings against the page. Its intermediate results are cached per book.
+
+[Український посібник](https://vegasq.github.io/ukrainian-book-ocr/) · [English guide](https://vegasq.github.io/ukrainian-book-ocr/en.html) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
+
+## Quick start
+
+Install Python 3.12, Tesseract and the Ukrainian language data. See [installation](SETUP.md) if the language model is missing or you need GPU OCR, DjVu support, or strict format checks.
+
+~~~powershell
+git clone https://github.com/vegasq/ukrainian-book-ocr.git
+cd ukrainian-book-ocr
+py -3.12 -m venv .venv
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install -r preservation/requirements.txt
+tesseract --list-langs
+& $python -m preservation init jobs/example 'C:/path/to/scan.pdf' --title 'Назва книги' --author 'Ім’я автора' --language uk --facsimile
+& $python -m preservation run jobs/example
+~~~
+
+The language list should include `ukr`. On macOS or Linux use `python3.12 -m venv .venv` and run `./.venv/bin/python` in place of `$python`.
+
+Find the books in `jobs/example/output/`. The default run automatically detects photo crops and re-reads surrounding text. Add `--review` to generate a proofreading report. Add `--llm` when you have a supported local model. Use `--strict` when EPUBCheck and the FictionBook schemas are installed.
+
+The [UPA 1946 release](https://github.com/vegasq/bucket/releases/tag/upa-1946) shows the resulting formats. Small spelling and character errors can survive automatic OCR. Compare important passages and captions against the scan before describing an edition as proofread.

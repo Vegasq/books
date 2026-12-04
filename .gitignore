@@ -1,0 +1,13 @@
+.venv/
+.preservation-tools/
+__pycache__/
+jobs/
+library/
+.env
+*.pdf
+*.djvu
+*.djv
+*.epub
+*.fb2
+*.gguf
+*.onnx

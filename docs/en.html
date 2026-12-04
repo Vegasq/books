@@ -5,11 +5,11 @@
 <meta name="description" content="Turn a scanned PDF or DjVu into an illustrated EPUB and FB2, with text you can search and select.">
 <title>Digitize a Ukrainian book</title>
 <link rel="stylesheet" href="./style.css">
-<header class="header"><a class="brand" href="./">Ukrainian Book OCR</a><nav aria-label="Navigation"><a href="#workflow">Workflow</a><a href="#quality">Quality checks</a><a href="#example">Example</a><a class="language" href="./" hreflang="uk">Українська</a></nav></header>
-<main><div class="hero"><h1>Digitize a Ukrainian book</h1><p>Turn a scanned PDF or DjVu into an illustrated EPUB and FB2, with text you can search and select.</p><div class="actions"><a class="button" href="#workflow">Start with a scan</a><a href="https://github.com/vegasq/ukrainian-book-ocr">View source on GitHub</a></div></div>
+<header class="header"><a class="brand" href="./">Ukrainian Books</a><nav aria-label="Navigation"><a href="#workflow">Workflow</a><a href="#quality">Quality checks</a><a href="#example">Example</a><a class="language" href="./" hreflang="uk">Українська</a></nav></header>
+<main><div class="hero"><h1>Digitize a Ukrainian book</h1><p>Turn a scanned PDF or DjVu into an illustrated EPUB and FB2, with text you can search and select.</p><div class="actions"><a class="button" href="#workflow">Start with a scan</a><a href="https://github.com/vegasq/books">View source on GitHub</a></div></div>
 <section id="workflow"><h2>From scan to ebook</h2>
 <ol class="steps">
-<li><h3>Install the tools</h3><p>Use Python 3.12 and Tesseract with Ukrainian language data. A CPU is enough to start. The setup guide covers DjVuLibre, CUDA OCR, local model review and format validators.</p><a href="https://github.com/vegasq/ukrainian-book-ocr/blob/main/SETUP.md">Read the installation guide</a></li>
+<li><h3>Install the tools</h3><p>Use Python 3.12 and Tesseract with Ukrainian language data. A CPU is enough to start. The setup guide covers DjVuLibre, CUDA OCR, local model review and format validators.</p><a href="https://github.com/vegasq/books/blob/main/SETUP.md">Read the installation guide</a></li>
 <li><h3>Run a book</h3><p>Replace <code>scan.pdf</code> and the sample metadata with the details from your scan. Run this in the cloned repository with its virtual environment active.</p>
 <pre><code>python -m preservation init jobs/example "scan.pdf" --title "Book title" --author "Author" --language uk --facsimile
 python -m preservation run jobs/example</code></pre><p>Find the EPUB, FB2 and fixed-layout EPUB under <code>jobs/example/output/</code>. The fixed-layout edition includes the scanned pages and an OCR layer.</p></li>
@@ -18,8 +18,8 @@ python -m preservation approve jobs/example CORRECTION_ID
 python -m preservation build jobs/example</code></pre></li>
 <li><h3>Validate before sharing</h3><p>Use EPUBCheck and the FictionBook schema for strict validation. Open the ebook in a reader to check the contents, captions, footnotes and illustrations. Credit the source scan and check its terms before redistributing an edition.</p><pre><code>python -m preservation validate jobs/example --strict</code></pre></li>
 </ol></section>
-<section id="quality"><h2>Preserve what’s on the page</h2><p>Photographs, captions, and books with two scanned pages per image benefit from layout checks. Adjust roles or crop boxes in <code>book.json</code> when an automatic reading misses them. Review case-sensitive confusions such as <code>Ї</code>, <code>І</code>, <code>I</code>, and <code>T</code> against the scan. Model suggestions need the same check.</p><a href="https://github.com/vegasq/ukrainian-book-ocr/tree/main/preservation">Read the pipeline reference</a></section>
+<section id="quality"><h2>Preserve what’s on the page</h2><p>Photographs, captions, and books with two scanned pages per image benefit from layout checks. Adjust roles or crop boxes in <code>book.json</code> when an automatic reading misses them. Review case-sensitive confusions such as <code>Ї</code>, <code>І</code>, <code>I</code>, and <code>T</code> against the scan. Model suggestions need the same check.</p><a href="https://github.com/vegasq/books/tree/main/preservation">Read the pipeline reference</a></section>
 <section id="example"><h2>A digitized edition</h2><p>The 1946 UPA volume is available as a reflowable EPUB, an FB2 and a fixed-layout EPUB. The reflowable formats keep the text and illustrations accessible. The facsimile keeps the printed layout.</p><a href="https://github.com/vegasq/bucket/releases/tag/upa-1946">Open the UPA 1946 edition on GitHub</a></section>
 </main>
-<footer><a href="https://github.com/vegasq/ukrainian-book-ocr">View source on GitHub</a></footer>
+<footer><a href="https://github.com/vegasq/books">View source on GitHub</a></footer>
 </html>

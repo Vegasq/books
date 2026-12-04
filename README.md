@@ -1,16 +1,16 @@
-# Ukrainian Book OCR
+# Books
 
 Digitize scanned Ukrainian books as reflowable EPUB, FB2, and fixed-layout EPUB. The pipeline prepares PDF and DjVu scans, recognizes text locally, crops illustrations, and lets you check historical spellings against the page. Its intermediate results are cached per book.
 
-[Український посібник](https://vegasq.github.io/ukrainian-book-ocr/) · [English guide](https://vegasq.github.io/ukrainian-book-ocr/en.html) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
+[Український посібник](https://vegasq.github.io/books/) · [English guide](https://vegasq.github.io/books/en.html) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
 
 ## Quick start
 
 Install Python 3.12, Tesseract and the Ukrainian language data. See [installation](SETUP.md) if the language model is missing or you need GPU OCR, DjVu support, or strict format checks.
 
 ~~~powershell
-git clone https://github.com/vegasq/ukrainian-book-ocr.git
-cd ukrainian-book-ocr
+git clone https://github.com/vegasq/books.git
+cd books
 py -3.12 -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r preservation/requirements.txt

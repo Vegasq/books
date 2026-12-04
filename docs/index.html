@@ -6,10 +6,10 @@
 <title>Як оцифрувати українську книгу</title>
 <link rel="stylesheet" href="./style.css">
 <header class="header"><a class="brand" href="./">Українські книги</a><nav aria-label="Навігація"><a href="#workflow">Посібник</a><a href="#quality">Перевірка</a><a href="#example">Приклад</a><a class="language" href="./en.html" hreflang="en">English</a></nav></header>
-<main><div class="hero"><h1>Як оцифрувати українську книгу</h1><p>Зі скану PDF або DjVu можна створити ілюстровані EPUB і FB2, у яких текст можна шукати й виділяти.</p><div class="actions"><a class="button" href="#workflow">Почати зі скану</a><a href="https://github.com/vegasq/ukrainian-book-ocr">Вихідний код на GitHub</a></div></div>
+<main><div class="hero"><h1>Як оцифрувати українську книгу</h1><p>Зі скану PDF або DjVu можна створити ілюстровані EPUB і FB2, у яких текст можна шукати й виділяти.</p><div class="actions"><a class="button" href="#workflow">Почати зі скану</a><a href="https://github.com/vegasq/books">Вихідний код на GitHub</a></div></div>
 <section id="workflow"><h2>Від скану до електронної книги</h2>
 <ol class="steps">
-<li><h3>Установіть інструменти</h3><p>Потрібні Python 3.12 та Tesseract з українською мовною моделлю. Для початку достатньо процесора. У настанові описано підтримку DjVu, розпізнавання на GPU, локальну мовну модель і перевірку форматів.</p><a href="https://github.com/vegasq/ukrainian-book-ocr/blob/main/SETUP.md">Настанова зі встановлення</a></li>
+<li><h3>Установіть інструменти</h3><p>Потрібні Python 3.12 та Tesseract з українською мовною моделлю. Для початку достатньо процесора. У настанові описано підтримку DjVu, розпізнавання на GPU, локальну мовну модель і перевірку форматів.</p><a href="https://github.com/vegasq/books/blob/main/SETUP.md">Настанова зі встановлення</a></li>
 <li><h3>Запустіть обробку книги</h3><p>Замініть <code>scan.pdf</code>, назву й ім’я автора даними своєї книги. Виконайте команди в репозиторії з активованим віртуальним середовищем.</p>
 <pre><code>python -m preservation init jobs/example "scan.pdf" --title "Назва книги" --author "Автор" --language uk --facsimile
 python -m preservation run jobs/example</code></pre><p>Готові файли EPUB, FB2 і факсимільний EPUB з’являться в <code>jobs/example/output/</code>. Факсиміле містить скани сторінок і текстовий шар.</p></li>
@@ -18,8 +18,8 @@ python -m preservation approve jobs/example CORRECTION_ID
 python -m preservation build jobs/example</code></pre></li>
 <li><h3>Перевірте файли перед поширенням</h3><p>Для повної перевірки потрібні EPUBCheck і схема FictionBook. Відкрийте книгу в читалці й перевірте зміст, підписи, виноски та зображення. Вкажіть джерело скану й перевірте умови його поширення.</p><pre><code>python -m preservation validate jobs/example --strict</code></pre></li>
 </ol></section>
-<section id="quality"><h2>Збережіть особливості оригіналу</h2><p>Звірте підписи до світлин, ілюстрації та розвороти. Якщо програма пропустила зображення або помилилася з межами, задайте їх у <code>book.json</code>. Розрізняйте <code>Ї</code>, <code>І</code>, <code>I</code> й <code>T</code> за друкованою сторінкою. Пропозиції мовної моделі також потребують звірки.</p><a href="https://github.com/vegasq/ukrainian-book-ocr/tree/main/preservation">Докладно про етапи обробки</a></section>
+<section id="quality"><h2>Збережіть особливості оригіналу</h2><p>Звірте підписи до світлин, ілюстрації та розвороти. Якщо програма пропустила зображення або помилилася з межами, задайте їх у <code>book.json</code>. Розрізняйте <code>Ї</code>, <code>І</code>, <code>I</code> й <code>T</code> за друкованою сторінкою. Пропозиції мовної моделі також потребують звірки.</p><a href="https://github.com/vegasq/books/tree/main/preservation">Докладно про етапи обробки</a></section>
 <section id="example"><h2>Приклад оцифрованої книги</h2><p>Том про УПА 1946 року доступний як EPUB зі змінним компонуванням, FB2 і факсимільний EPUB. У перших двох форматах можна шукати текст і переглядати ілюстрації. Факсиміле зберігає друковане компонування.</p><a href="https://github.com/vegasq/bucket/releases/tag/upa-1946">Відкрити видання 1946 року на GitHub</a></section>
 </main>
-<footer><a href="https://github.com/vegasq/ukrainian-book-ocr">Вихідний код на GitHub</a></footer>
+<footer><a href="https://github.com/vegasq/books">Вихідний код на GitHub</a></footer>
 </html>

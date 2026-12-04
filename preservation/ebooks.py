@@ -36,6 +36,7 @@ body { font-family: Georgia, 'Noto Serif', serif; line-height: 1.5; margin: 6% 7
 h1 { font-size: 1.55em; line-height: 1.25; text-align: center; margin: 0 0 1.5em; }
 p { text-indent: 1.1em; margin: 0 0 .35em; orphans: 2; widows: 2; hyphens: auto; }
 figure { margin: 1.35em 0; text-align: center; break-inside: avoid; }
+.verse { text-indent: 0; padding-left: 1em; }
 img { max-width: 100%; height: auto; }
 body.cover { margin: 0; text-align: center; }
 body.cover img { max-height: 99vh; vertical-align: middle; }
@@ -114,6 +115,21 @@ def paragraphs(lines, words, lang):
     return groups
 
 
+def text_blocks(lines, words, language, verse):
+    if not verse:
+        return [{"text": value, "marks": []} for _, value in paragraphs(lines, words, language)]
+    groups = []
+    previous = None
+    for line in lines:
+        if not line["text"].strip():
+            continue
+        if line["paragraph"] != previous:
+            groups.append({"verse": [], "marks": []})
+            previous = line["paragraph"]
+        groups[-1]["verse"].append(line["text"])
+    return groups
+
+
 def figure_reading_order(lines):
     # Keep the OCR engine's column order when long side-by-side text lines are present.
     substantial = [line["box"] for line in lines if line["box"][2]-line["box"][0] >= .17]
@@ -147,6 +163,7 @@ def prepare_book(job, scans, folder, lines, illustrations, figure_ocr):
     omit=job.page_set("omit")
     plates=job.page_set("plates")
     documents=job.page_set("documents")
+    verse_pages=job.page_set("verse")
     illustrations={int(k):v for k,v in illustrations.items()}
     section_titles={int(k):str(v) for k,v in job.layout.get("sections",{}).items()}
     listed={cover}|omit|plates|documents|illustrations.keys()|section_titles.keys()
@@ -214,15 +231,13 @@ def prepare_book(job, scans, folder, lines, illustrations, figure_ocr):
             top = region["box"][1]
             before = [line for line in page_lines if line["box"][1] < top]
             page_lines = [line for line in page_lines if line["box"][1] >= top]
-            page_blocks.extend({"text": value, "marks": []}
-                               for _, value in paragraphs(figure_reading_order(before), words, job.language))
+            page_blocks.extend(text_blocks(figure_reading_order(before), words, job.language, n in verse_pages))
             image=add_asset(f"figure-{n:04}-{j+1}.jpg",n,region["box"])
             caption=captions[j]
             page_blocks.append({"image":image,"marks":[],"caption":caption,"alt":caption or default_alt})
         if regions:
             page_lines = figure_reading_order(page_lines)
-        page_blocks.extend({"text": value, "marks": []}
-                           for _, value in paragraphs(page_lines, words, job.language))
+        page_blocks.extend(text_blocks(page_lines, words, job.language, n in verse_pages))
         marked=False
         if page_blocks and "text" in page_blocks[0] and blocks and "text" in blocks[-1]:
             last=blocks[-1]["text"]
@@ -322,7 +337,11 @@ def chapter(job, section):
         else:
             for _,n in marks:
                 page_mark(node,job,n)
-            if "image" in b:
+            if "verse" in b:
+                p=elem(node,H,"p",b["verse"][0],**{"class":"verse"})
+                for line in b["verse"][1:]:
+                    elem(p,H,"br").tail=line
+            elif "image" in b:
                 f=elem(node,H,"figure")
                 elem(f,H,"img",src=f'img/{b["image"]}',alt=b["alt"])
                 if b["caption"]:
@@ -458,6 +477,8 @@ def fb2(job, scans, path, sections, assets, has_edits):
     elem(elem(di,FB,"author"),FB,"nickname","Digital edition")
     elem(di,FB,"program-used","Local book preservation workflow")
     elem(di,FB,"date",datetime.now(timezone.utc).date().isoformat())
+    if job.settings.get("source_url"):
+        elem(di,FB,"src-url",job.settings["source_url"])
     elem(di,FB,"id",identifier(job,scans,"fb2"))
     elem(di,FB,"version","1.1" if has_edits else "1.0")
     if job.settings.get("year") or job.settings.get("publisher"):
@@ -481,6 +502,10 @@ def fb2(job, scans, path, sections, assets, has_edits):
             ids={"id":marker(b["marks"][0][1])} if b["marks"] else {}
             if "text" in b:
                 elem(sec,FB,"p",b["text"],**ids)
+            elif "verse" in b:
+                stanza=elem(elem(sec,FB,"poem",**ids),FB,"stanza")
+                for line in b["verse"]:
+                    elem(stanza,FB,"v",line)
             elif "image" in b:
                 elem(sec,FB,"image",alt=b["alt"],**{f"{{{LINK}}}href":"#"+b["image"]},**ids)
                 if b["caption"]:

@@ -229,6 +229,7 @@ def recognize(job, workers):
     folder = job.work / "ocr" / key
     dpi = int(job.layout.get("dpi", 300))
     pages = scans["pages"]
+    input_pixels = int(job.ocr.get("input_max_pixels", 0))
     todo = [p for p in pages if not (folder / f'{p["page"]:04}.json').is_file()]
 
     def read_page(page):
@@ -236,6 +237,8 @@ def recognize(job, workers):
         mode = int(job.ocr.get("page_modes", {}).get(str(n), job.ocr.get("psm", 3)))
         language = job.ocr.get("page_languages", {}).get(str(n), lang)
         with Image.open(scan_folder / page["file"]) as image:
+            if input_pixels:
+                image.thumbnail((input_pixels, input_pixels), Image.Resampling.LANCZOS)
             first = tess(executable, tessdata, image, language, dpi, mode, False)
             second = tess(executable, tessdata, image, language, dpi, 6 if mode != 6 else 3, True)
         return page, first, second
@@ -249,6 +252,8 @@ def recognize(job, workers):
             sources = {"tesseract":first, "tesseract_alternate":second}
             if engine is not None:
                 with Image.open(scan_folder / page["file"]) as image:
+                    if input_pixels:
+                        image.thumbnail((input_pixels, input_pixels), Image.Resampling.LANCZOS)
                     sources["paddle"]=paddle_lines(engine, image, bool(job.ocr.get("cuda", True)))
             write_json(folder / f'{page["page"]:04}.json',
                        {"page":page["page"],"lines":choose(first, second),"sources":sources})

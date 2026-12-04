@@ -59,11 +59,12 @@ Source pages use the numbering of the PDF or DjVu beginning at 1. Logical pages 
 | **sections** | Map each logical chapter-start page to its title. |
 | **labels** | Map logical pages to printed folio labels. |
 | **plates**, **documents**, **omit** | Full-page illustrations, full-page facsimiles alongside OCR, and pages kept only in the fixed-layout edition. |
+| **verse** | Logical pages whose verse should keep OCR line breaks. |
 | **illustrations** | Figure entries per logical page. Set **box** for the picture, **ocr_below** to reread text below it, and optional **caption_box** or **caption** for selectable captions. |
 | **auto_figures** | Detect illustration regions automatically. Defaults to **true**. |
 | **auto_images** | Retain a full scan in the reflowable edition when very little text was detected. Defaults to **true**. |
 
-Relative paths in **book.json** are resolved from the job directory. Use **ocr.page_languages** or **ocr.page_modes** to override Tesseract language codes or segmentation modes for individual logical pages. The default language models on this machine include Ukrainian, Russian, Polish, German, and English. The bundled PaddleOCR model recognizes East Slavic text and English.
+Relative paths in **book.json** are resolved from the job directory. **ocr.input_max_pixels** optionally limits the long edge of the image sent to OCR. The original scan is still used for the facsimile. Use **ocr.page_languages** or **ocr.page_modes** to override Tesseract language codes or segmentation modes for individual logical pages. The default language models on this machine include Ukrainian, Russian, Polish, German, and English. The bundled PaddleOCR model recognizes East Slavic text and English.
 
 Preparing scans and recognizing pages write checkpoints incrementally. A changed source or changed OCR settings create a new cache. Review decisions identify the specific OCR pass they were made against. If an OCR pass changes, recheck those decisions against the refreshed review before using them. This protects the accepted text from being applied at old offsets.
 

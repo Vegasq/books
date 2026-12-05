@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 import posixpath
 from urllib.parse import unquote, urlsplit
+from uuid import NAMESPACE_URL, uuid5
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from lxml import etree
@@ -118,7 +119,7 @@ def package_for(identifier, title, author, language, modified, images):
     package = etree.Element(f"{{{OPF}}}package", nsmap={None: OPF, "dc": DC},
                             attrib={"version": "3.0", "unique-identifier": "book-id"})
     md = element(package, OPF, "metadata")
-    element(md, DC, "identifier", identifier + "#excerpt", id="book-id")
+    element(md, DC, "identifier", "urn:uuid:" + str(uuid5(NAMESPACE_URL, identifier + "#excerpt")), id="book-id")
     element(md, DC, "title", title)
     element(md, DC, "creator", author)
     element(md, DC, "language", language)

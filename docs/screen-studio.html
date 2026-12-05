@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CrossPoint Screen Studio для Mac: кадрування фотографій, попередній перегляд для e-ink і збереження зображень екрана сну на SD-карту читалки.">
+    <title>CrossPoint Screen Studio — BOOKS/MKLA</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./studio.css">
+    <link rel="alternate" href="./screen-studio-en.html" hreflang="en">
+  </head>
+  <body>
+    <header class="site-header"><div class="wrap topbar">
+      <a class="brand" href="./"><span class="book-mark" aria-hidden="true"></span>BOOKS/MKLA</a>
+      <nav class="site-nav" aria-label="Розділи сайту">
+        <a href="./#books">Книги</a>
+        <a href="./guide/">Посібник з OCR</a>
+        <a href="./screen-studio.html" class="current" aria-current="page">Screen Studio</a>
+        <a class="language" href="./screen-studio-en.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div></header>
+
+    <main class="wrap">
+      <section class="studio-hero" aria-labelledby="studio-title">
+        <div>
+          <p class="book-meta">Програма для Mac і читалок із CrossPoint Reader</p>
+          <h1 id="studio-title">CrossPoint<br>Screen Studio</h1>
+          <p class="studio-intro">Перетворіть фотографії на зображення екрана сну. Виберіть кадр, перегляньте результат для e-ink і збережіть готові файли на підключену SD-карту.</p>
+          <ul class="studio-features">
+            <li><strong>Фотографії в бічному списку.</strong> Переглядайте всю добірку, вибирайте зображення стрілками й прибирайте зайві клавішею Delete.</li>
+            <li><strong>Зручне кадрування.</strong> Перетягуйте, масштабуйте жестом зведення пальців, обертайте й задавайте розмір. Кожне фото зберігає свої налаштування протягом сеансу.</li>
+            <li><strong>Попередній перегляд для e-ink.</strong> Налаштуйте яскравість і контраст; виберіть чотири відтінки сірого або чорно-біле зображення з дизерингом.</li>
+            <li><strong>Одне фото або вся добірка.</strong> Готові BMP-файли потрапляють у теку <code>/sleep</code> на карті. Наявні файли зберігаються.</li>
+          </ul>
+        </div>
+        <aside class="studio-download" aria-labelledby="download-title">
+          <h2 id="download-title">Завантажити для Mac</h2>
+          <p class="release-version">Версія 0.1.0 · <time datetime="2026-12-04">4 грудня 2026 року</time></p>
+          <p>macOS 13 або новіша<br>Apple Silicon та Intel</p>
+          <ul class="download-list">
+            <li><a href="./downloads/CrossPoint-Screen-Studio-0.1.0-macOS.zip" download>Завантажити програму <span>ZIP · 305 КБ</span></a></li>
+          </ul>
+          <p class="release-note">Збірка спільноти з локальним підписом ad hoc, без нотаризації Apple. macOS може заблокувати перший запуск. Докладніше — у <a href="https://support.apple.com/en-us/102445">настанові Apple про відкриття завантажених програм</a>.</p>
+          <details class="release-details">
+            <summary>Перевірити завантаження</summary>
+            <p>Завантажте <a href="./downloads/CrossPoint-Screen-Studio-0.1.0-macOS.zip.sha256" download>контрольну суму SHA-256</a> і перевірте її в теці з ZIP-файлом:</p>
+            <pre><code>shasum -a 256 -c CrossPoint-Screen-Studio-0.1.0-macOS.zip.sha256</code></pre>
+          </details>
+        </aside>
+      </section>
+
+      <section class="guide" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Як виглядає програма</h2>
+        <p class="guide-intro">Бічний список фотографій, кадрування та налаштування e-ink у версії 0.1.0. Натисніть на знімок, щоб переглянути його в повному розмірі.</p>
+        <div class="studio-gallery">
+          <figure>
+            <a href="./images/screen-studio-library.jpg" target="_blank" rel="noopener">
+              <img src="./images/screen-studio-library.jpg" width="2200" height="1614" alt="CrossPoint Screen Studio з бічним списком фотографій і попереднім переглядом портрета" loading="lazy">
+            </a>
+            <figcaption>Переглядайте фотографії та майбутнє зображення екрана сну.</figcaption>
+          </figure>
+          <figure>
+            <a href="./images/screen-studio-crop.jpg" target="_blank" rel="noopener">
+              <img src="./images/screen-studio-crop.jpg" width="2200" height="1614" alt="Портрет зі збільшенням 1,56 раза та палітрою з чотирьох відтінків сірого" loading="lazy">
+            </a>
+            <figcaption>Вибирайте кадр, збільшуйте зображення та налаштовуйте відтінки сірого.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="guide" aria-labelledby="install-title">
+        <h2 id="install-title">Від фотографії до читалки</h2>
+        <ol class="steps studio-steps">
+          <li>
+            <h3>Установіть програму й додайте фото</h3>
+            <p>Розпакуйте архів, перетягніть <strong>CrossPoint Screen Studio.app</strong> у теку <strong>Applications</strong> і відкрийте програму. Перетягніть фотографії з Apple Photos або Finder на область перегляду чи натисніть <strong>Add photos</strong>.</p>
+          </li>
+          <li>
+            <h3>Виберіть кадр для кожного зображення</h3>
+            <p>Виберіть фото в бічному списку. Перетягуйте його та змінюйте масштаб повзунком Zoom, жестом або клавішами <kbd>⌘+</kbd> / <kbd>⌘−</kbd>. <kbd>⌘0</kbd> скидає масштаб. Початковий розмір — 480 × 800 пікселів; за потреби вкажіть портретні розміри екрана своєї читалки.</p>
+          </li>
+          <li>
+            <h3>Збережіть зображення на SD-карту</h3>
+            <p>Виберіть кореневу теку підключеної карти та натисніть <strong>Export image to SD</strong> або <strong>Export all</strong>. Витягніть карту через Finder, перш ніж повертати її в читалку.</p>
+          </li>
+          <li>
+            <h3>Увімкніть зміну зображень екрана сну</h3>
+            <p>У читалці виберіть <strong>Settings → Display → Sleep Screen → Custom</strong>. Якщо в корені карти є файл <code>/sleep.bmp</code>, перемістіть його: він має пріоритет над зображеннями в <code>/sleep</code>. Вимкніть <strong>Quick Resume (Timeout)</strong>, якщо хочете бачити власні зображення й під час автоматичного переходу в сон.</p>
+          </li>
+        </ol>
+        <p class="guide-intro">Уся обробка відбувається на Mac. Фотографії не надсилаються на сервер. Добірка й налаштування кадрування діють протягом поточного сеансу; вилучення фото зі списку не видаляє оригінал або файли, уже збережені на карті.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="wrap footer-inner">
+      <a href="https://github.com/vegasq/books">Вихідний код сайту на GitHub</a>
+    </div></footer>
+  </body>
+</html>

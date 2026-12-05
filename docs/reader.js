@@ -6,7 +6,7 @@ const slug = params.get('book') || '';
 const atom = 'http://www.w3.org/2005/Atom';
 const acquisition = 'http://opds-spec.org/acquisition/open-access';
 const text = english ? {
-  library: 'Ukrainian Library', back: 'Back to catalog', title: 'Read an excerpt', excerpt: 'Excerpt',
+  library: 'BOOKS/MKLA', back: 'Back to catalog', title: 'Read an excerpt', excerpt: 'Excerpt',
   loading: 'Loading the excerpt…', missing: 'This book could not be found.',
   fail: 'The excerpt could not be opened. You can download the full edition below.',
   unavailable: 'The catalog could not be loaded. You can return to the library to download a book.',
@@ -14,7 +14,7 @@ const text = english ? {
   downloads: 'Full edition', edition: 'Edition details',
   formats: ['EPUB', 'FB2', 'Facsimile EPUB'],
 } : {
-  library: 'Українська бібліотека', back: 'До каталогу', title: 'Читати уривок', excerpt: 'Уривок',
+  library: 'BOOKS/MKLA', back: 'До каталогу', title: 'Читати уривок', excerpt: 'Уривок',
   loading: 'Завантажуємо уривок…', missing: 'Книжку не знайдено.',
   fail: 'Не вдалося відкрити уривок. Повне видання доступне для завантаження.',
   unavailable: 'Не вдалося завантажити каталог. Поверніться до бібліотеки, щоб завантажити книжку.',

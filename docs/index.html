@@ -1,28 +1,59 @@
 <!doctype html>
 <html lang="uk">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Українські книжки у форматах EPUB, FB2 і факсимільному EPUB та посібник з оцифрування сканів.">
-    <title>Українські книги</title>
-    <link rel="stylesheet" href="./style.css">
-    <link rel="alternate" href="./en.html" hreflang="en">
-    <link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="./opds.xml" title="Каталог OPDS">
-  </head>
-  <body>
-    <header class="wrap site-header">
-      <a class="brand" href="#books">Українські книги</a>
-      <nav class="site-nav" aria-label="Розділи сайту">
-        <a href="#books">Книги</a>
-        <a href="#pipeline">Посібник з OCR</a>
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Історичні українські видання. Читайте онлайн або завантажуйте книжки на свій рідер.">
+  <title>Українська бібліотека</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="alternate" href="./en.html" hreflang="en">
+  <link rel="alternate" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="./opds.xml" title="OPDS">
+  <script src="./catalog.js" defer></script>
+</head>
+<body data-guide="./guide/">
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><span class="book-mark" aria-hidden="true"></span>Українська бібліотека</a>
+      <nav class="site-nav" aria-label="Бібліотека">
+        <a class="current" aria-current="page" href="#books">Бібліотека</a>
+        <a href="./guide/">Посібник з оцифрування</a>
         <a class="language" href="./en.html" hreflang="en" lang="en">English</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main class="wrap">
-      <section id="books" class="collection" aria-labelledby="books-title">
-        <h1 id="books-title">Книги</h1>
-        <p><a href="./opds.xml">Каталог OPDS для програм читання</a></p>
+  <main>
+    <section class="intro">
+      <div class="wrap intro-inner">
+        <div>
+          <h1>Українська<br>бібліотека</h1>
+          <p>Історичні українські видання. Читайте онлайн або завантажуйте книжки на свій рідер.</p>
+          <a class="primary" href="#books">Каталог книжок</a>
+          <a class="opds-link" href="./opds.xml">OPDS</a>
+        </div>
+        <div class="cover-stack" aria-hidden="true">
+          <img src="./covers/skarby-vikiv-1921.jpg" alt="" decoding="async">
+          <img src="./covers/voienko-1921.jpg" alt="" decoding="async">
+          <img src="./covers/haidamaky-1920.jpg" alt="" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+    <section id="books" class="wrap collection" aria-labelledby="books-title">
+      <div class="collection-heading">
+        <h2 id="books-title">Каталог книжок</h2>
+        <p id="results-count" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="book-controls" hidden>
+        <label class="search-field"><span class="visually-hidden">Пошук за назвою або автором</span><input id="book-search" type="search" placeholder="Пошук за назвою або автором" autocomplete="off"></label>
+        <label><span class="visually-hidden">Усі автори</span><select id="author-filter"><option value="">Усі автори</option></select></label>
+        <label><span class="visually-hidden">Усі десятиліття</span><select id="period-filter"><option value="">Усі десятиліття</option></select></label>
+        <label><span class="visually-hidden">Сортування</span><select id="book-sort"><option value="added">Нещодавно додані</option><option value="oldest">Найдавніші видання</option><option value="newest">Найновіші видання</option><option value="title">За назвою</option></select></label>
+      </div>
+      <div class="empty-state" hidden>
+        <p>За цим запитом книжок не знайдено.</p>
+        <button type="button" id="clear-filters">Скинути фільтри</button>
+      </div>
         <ul class="book-list">
           <li>
             <article id="example" class="book" aria-labelledby="upa-title">
@@ -31,12 +62,16 @@
                 <p class="book-meta">Микола Лебедь <span aria-hidden="true">·</span> <time datetime="1946">1946</time></p>
                 <h2 id="upa-title">УПА. Українська повстанська армія</h2>
                 <p class="book-edition">Частина I. Німецька окупація України.</p>
+                <a class="read-link" href="./read.html?book=upa-1946">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Завантажити книгу «УПА»">
                   <li><a href="https://github.com/vegasq/bucket/releases/download/upa-1946/UPA-1946-proofread-with-guide.epub">EPUB <span>71&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/vegasq/bucket/releases/download/upa-1946/UPA-1946-proofread-with-guide.fb2">FB2 <span>95&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/vegasq/bucket/releases/download/upa-1946/UPA-1946-facsimile-proofread-with-guide.epub">Факсиміле EPUB <span>272&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/vegasq/bucket/releases/tag/upa-1946">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -47,12 +82,16 @@
                 <p class="book-meta">Олекса Синявський <span aria-hidden="true">·</span> <time datetime="1912">1912</time></p>
                 <h2 id="pro-shcho-spivaiut-kobzari-1912-title">Про що співають кобзарі</h2>
                 <p class="book-edition">Про українські історичні думи.</p>
+                <a class="read-link" href="./read.html?book=pro-shcho-spivaiut-kobzari-1912">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Про що співають кобзарі">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/pro-shcho-spivaiut-kobzari-1912/pro-shcho-spivaiut-kobzari-1912.epub">EPUB <span>1,4&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/pro-shcho-spivaiut-kobzari-1912/pro-shcho-spivaiut-kobzari-1912.fb2">FB2 <span>2&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/pro-shcho-spivaiut-kobzari-1912/pro-shcho-spivaiut-kobzari-1912-facsimile.epub">Факсиміле EPUB <span>16,6&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/pro-shcho-spivaiut-kobzari-1912">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -63,12 +102,16 @@
                 <p class="book-meta">Мирослав Січинський <span aria-hidden="true">·</span> <time datetime="1908">1908</time></p>
                 <h2 id="istorychni-pisni-1908-title">Історичні пісні українського народу</h2>
                 <p class="book-edition">Збірка історичних пісень.</p>
+                <a class="read-link" href="./read.html?book=istorychni-pisni-1908">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Історичні пісні українського народу">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/istorychni-pisni-1908/istorychni-pisni-1908.epub">EPUB <span>0,3&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/istorychni-pisni-1908/istorychni-pisni-1908.fb2">FB2 <span>0,4&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/istorychni-pisni-1908/istorychni-pisni-1908-facsimile.epub">Факсиміле EPUB <span>17,8&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/istorychni-pisni-1908">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -79,12 +122,16 @@
                 <p class="book-meta">Іван Ковтун (Юрій Вухналь) <span aria-hidden="true">·</span> <time datetime="1929">1929</time></p>
                 <h2 id="yastruby-1929-title">Яструби</h2>
                 <p class="book-edition">Роман Івана Ковтуна.</p>
+                <a class="read-link" href="./read.html?book=yastruby-1929">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Яструби">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/yastruby-1929/yastruby-1929.epub">EPUB <span>0,2&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/yastruby-1929/yastruby-1929.fb2">FB2 <span>0,4&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/yastruby-1929/yastruby-1929-facsimile.epub">Факсиміле EPUB <span>47,1&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/yastruby-1929">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -95,12 +142,16 @@
                 <p class="book-meta">Олександр Мар’ямов <span aria-hidden="true">·</span> <time datetime="1929">1929</time></p>
                 <h2 id="shliakhy-pid-sontsem-1929-title">Шляхи під сонцем. 10 000 кілометрів</h2>
                 <p class="book-edition">Подорожні нариси з Ірану, Сванетії та Приазов’я.</p>
+                <a class="read-link" href="./read.html?book=shliakhy-pid-sontsem-1929">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Шляхи під сонцем. 10 000 кілометрів">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/shliakhy-pid-sontsem-1929/shliakhy-pid-sontsem-1929.epub">EPUB <span>1,1&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/shliakhy-pid-sontsem-1929/shliakhy-pid-sontsem-1929.fb2">FB2 <span>1,7&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/shliakhy-pid-sontsem-1929/shliakhy-pid-sontsem-1929-facsimile.epub">Факсиміле EPUB <span>60,4&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/shliakhy-pid-sontsem-1929">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -111,12 +162,16 @@
                 <p class="book-meta">Василь Атаманюк, Євген Плужник, Фелікс Якубовський (упорядники) <span aria-hidden="true">·</span> <time datetime="1930">1930</time></p>
                 <h2 id="antolohiia-poezii-1930-v1-title">Антологія української поезії. Том 1</h2>
                 <p class="book-edition">Том 1. Історична добірка поезії.</p>
+                <a class="read-link" href="./read.html?book=antolohiia-poezii-1930-v1">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Антологія української поезії. Том 1">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/antolohiia-poezii-1930-v1/antolohiia-poezii-1930-v1.epub">EPUB <span>7,7&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/antolohiia-poezii-1930-v1/antolohiia-poezii-1930-v1.fb2">FB2 <span>10,7&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/antolohiia-poezii-1930-v1/antolohiia-poezii-1930-v1-facsimile.epub">Факсиміле EPUB <span>120,7&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/antolohiia-poezii-1930-v1">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -127,12 +182,16 @@
                 <p class="book-meta">Володимир Александров (упорядник) <span aria-hidden="true">·</span> <time datetime="1887">1887</time></p>
                 <h2 id="skladka-1887-title">Складка. Альманах. Випуск 1</h2>
                 <p class="book-edition">Літературний альманах. Випуск 1.</p>
+                <a class="read-link" href="./read.html?book=skladka-1887">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Складка. Альманах. Випуск 1">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skladka-1887/skladka-1887.epub">EPUB <span>2,5&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skladka-1887/skladka-1887.fb2">FB2 <span>3,5&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skladka-1887/skladka-1887-facsimile.epub">Факсиміле EPUB <span>67&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/skladka-1887">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -143,12 +202,16 @@
                 <p class="book-meta">Володимир Александров (упорядник) <span aria-hidden="true">·</span> <time datetime="1893">1893</time></p>
                 <h2 id="skladka-1893-title">Складка. Альманах. Випуск 2</h2>
                 <p class="book-edition">Літературний альманах. Випуск 2.</p>
+                <a class="read-link" href="./read.html?book=skladka-1893">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Складка. Альманах. Випуск 2">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skladka-1893/skladka-1893.epub">EPUB <span>2&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skladka-1893/skladka-1893.fb2">FB2 <span>2,8&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skladka-1893/skladka-1893-facsimile.epub">Факсиміле EPUB <span>38,9&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/skladka-1893">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -159,12 +222,16 @@
                 <p class="book-meta">Яків Головацький, Богдан Дідицький (редактори) <span aria-hidden="true">·</span> <time datetime="1862">1862</time></p>
                 <h2 id="halychanyn-1862-title">Галичанин. Літературний збірник</h2>
                 <p class="book-edition">Львівський літературний збірник.</p>
+                <a class="read-link" href="./read.html?book=halychanyn-1862">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Галичанин. Літературний збірник">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/halychanyn-1862/halychanyn-1862.epub">EPUB <span>1,1&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/halychanyn-1862/halychanyn-1862.fb2">FB2 <span>2,3&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/halychanyn-1862/halychanyn-1862-facsimile.epub">Факсиміле EPUB <span>214,9&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/halychanyn-1862">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -175,12 +242,16 @@
                 <p class="book-meta">Михайль Семенко <span aria-hidden="true">·</span> <time datetime="1921">1921</time></p>
                 <h2 id="prominnia-pohroz-1921-title">Проміння погроз</h2>
                 <p class="book-edition">Восьма книжка поезій. Харківське видання.</p>
+                <a class="read-link" href="./read.html?book=prominnia-pohroz-1921">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Проміння погроз">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/prominnia-pohroz-1921/prominnia-pohroz-1921.epub">EPUB <span>0,7&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/prominnia-pohroz-1921/prominnia-pohroz-1921.fb2">FB2 <span>0,9&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/prominnia-pohroz-1921/prominnia-pohroz-1921-facsimile.epub">Факсиміле EPUB <span>8,4&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/prominnia-pohroz-1921">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -191,12 +262,16 @@
                 <p class="book-meta">Клим Поліщук <span aria-hidden="true">·</span> <time datetime="1921">1921</time></p>
                 <h2 id="skarby-vikiv-1921-title">Скарби віків. Українські легенди</h2>
                 <p class="book-edition">Збірка українських легенд видавництва «Русалка».</p>
+                <a class="read-link" href="./read.html?book=skarby-vikiv-1921">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Скарби віків. Українські легенди">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skarby-vikiv-1921/skarby-vikiv-1921.epub">EPUB <span>1,6&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skarby-vikiv-1921/skarby-vikiv-1921.fb2">FB2 <span>2,2&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/skarby-vikiv-1921/skarby-vikiv-1921-facsimile.epub">Факсиміле EPUB <span>43,5&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/skarby-vikiv-1921">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -207,12 +282,16 @@
                 <p class="book-meta">Клим Поліщук <span aria-hidden="true">·</span> <time datetime="1921">1921</time></p>
                 <h2 id="voienko-1921-title">Воєнко. Із записної книжки</h2>
                 <p class="book-edition">Повість із записної книжки. Видання «Русалки».</p>
+                <a class="read-link" href="./read.html?book=voienko-1921">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Воєнко. Із записної книжки">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/voienko-1921/voienko-1921.epub">EPUB <span>0,4&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/voienko-1921/voienko-1921.fb2">FB2 <span>0,6&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/voienko-1921/voienko-1921-facsimile.epub">Факсиміле EPUB <span>29,4&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/voienko-1921">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -223,12 +302,16 @@
                 <p class="book-meta">Адріан Кащенко <span aria-hidden="true">·</span> <time datetime="1919">1919</time></p>
                 <h2 id="zaporozhska-slava-1919-title">Запорожська слава</h2>
                 <p class="book-edition">Ілюстроване історичне оповідання. Нью-йоркське видання.</p>
+                <a class="read-link" href="./read.html?book=zaporozhska-slava-1919">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Запорожська слава">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/zaporozhska-slava-1919/zaporozhska-slava-1919.epub">EPUB <span>1,8&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/zaporozhska-slava-1919/zaporozhska-slava-1919.fb2">FB2 <span>2,5&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/zaporozhska-slava-1919/zaporozhska-slava-1919-facsimile.epub">Факсиміле EPUB <span>44,1&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/zaporozhska-slava-1919">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
@@ -239,53 +322,27 @@
                 <p class="book-meta">Тарас Шевченко <span aria-hidden="true">·</span> <time datetime="1920">1920</time></p>
                 <h2 id="haidamaky-1920-title">Гайдамаки</h2>
                 <p class="book-edition">Ілюстроване видання з Вецляра з портретом автора.</p>
+                <a class="read-link" href="./read.html?book=haidamaky-1920">Читати уривок</a>
+                <details class="book-downloads">
+                  <summary>Завантажити</summary>
                 <ul class="download-list" aria-label="Гайдамаки">
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/haidamaky-1920/haidamaky-1920.epub">EPUB <span>3,5&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/haidamaky-1920/haidamaky-1920.fb2">FB2 <span>4,7&nbsp;МБ</span></a></li>
                   <li><a href="https://github.com/Vegasq/bucket/releases/download/haidamaky-1920/haidamaky-1920-facsimile.epub">Факсиміле EPUB <span>37,3&nbsp;МБ</span></a></li>
                 </ul>
                 <a class="edition-link" href="https://github.com/Vegasq/bucket/releases/tag/haidamaky-1920">Відомості про видання</a>
+                </details>
               </div>
             </article>
           </li>
         </ul>
       </section>
-
-      <section id="pipeline" class="guide" aria-labelledby="guide-title">
-        <h2 id="guide-title">Посібник з OCR</h2>
-        <p class="guide-intro">Як перетворити скан PDF або DjVu на електронну книгу з текстом для пошуку, ілюстраціями й посиланнями на сторінки.</p>
-        <ol id="workflow" class="steps">
-          <li>
-            <h3>Установіть інструменти</h3>
-            <p>Потрібні Python 3.12 і Tesseract з українською мовною моделлю. Настанова описує встановлення, підтримку DjVu, розпізнавання на GPU, локальну мовну модель і перевірку форматів.</p>
-            <a href="https://github.com/vegasq/books/blob/main/SETUP.md">Настанова зі встановлення</a>
-          </li>
-          <li>
-            <h3>Створіть видання зі скану</h3>
-            <p>Замініть шлях до скану, назву й ім’я автора даними своєї книги. Виконайте команди в репозиторії з активованим віртуальним середовищем.</p>
-            <pre><code>python -m preservation init jobs/example "scan.pdf" --title "Назва книги" --author "Автор" --language uk --facsimile
-python -m preservation run jobs/example</code></pre>
-            <p>Готові файли з’являться в <code>jobs/example/output/</code>. Факсиміле містить скани сторінок і текстовий шар.</p>
-          </li>
-          <li id="quality">
-            <h3>Звірте ілюстрації й текст</h3>
-            <p>Програма вирізає знайдені ілюстрації та повторно розпізнає текст під ними. Перевірте порядок сторінок, підписи й пропущені зображення. Звіряйте сумнівні літери, зокрема <code>Ї</code>, <code>І</code>, <code>I</code> й <code>T</code>, зі сканом і зберігайте історичний правопис.</p>
-            <pre><code>python -m preservation suggest jobs/example
-python -m preservation approve jobs/example CORRECTION_ID
-python -m preservation build jobs/example</code></pre>
-          </li>
-          <li>
-            <h3>Перевірте файли перед поширенням</h3>
-            <p>Для повної перевірки потрібні EPUBCheck і схема FictionBook. Перегляньте зміст, підписи, виноски та ілюстрації в читалці. Вкажіть джерело скану й перевірте умови його поширення.</p>
-            <pre><code>python -m preservation validate jobs/example --strict</code></pre>
-          </li>
-        </ol>
-        <a href="https://github.com/vegasq/books/tree/main/preservation">Докладно про етапи обробки</a>
-      </section>
-    </main>
-
-    <footer class="wrap site-footer">
-      <a href="https://github.com/vegasq/books">Вихідний код на GitHub</a>
-    </footer>
-  </body>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <span>Українська бібліотека</span>
+    <a href="./opds.xml">OPDS</a>
+    <a href="./guide/">Посібник з оцифрування</a>
+    <a href="https://github.com/vegasq/books">Вихідний код на GitHub</a>
+  </div></footer>
+</body>
 </html>

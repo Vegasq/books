@@ -1,0 +1,29 @@
+.topbar > #back-link { color: #f6cf9a; font-size: .94rem; }
+.reader-shell { max-width: 70rem; padding-block: 1.55rem 2.25rem; }
+.reader-heading { margin-bottom: 1.1rem; }
+.reader-heading h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 3.6rem); font-weight: 500; letter-spacing: -.045em; }
+#reader-meta { color: var(--muted); margin: .45rem 0 0; }
+.reader-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); align-items: start; gap: 1.35rem; }
+.reading-panel, .reader-aside { border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); }
+.reading-panel { overflow: hidden; }
+.reader-controls, .reader-pagination { display: flex; align-items: center; padding: .65rem .9rem; gap: .55rem; }
+.reader-controls { border-bottom: 1px solid var(--line); }
+.reader-controls label { font-size: .9rem; }
+.reader-controls select { padding: .28rem; border: 1px solid #bfc1b2; background: var(--surface); color: var(--ink); border-radius: .24rem; }
+.reader-controls progress { margin-inline-start: auto; accent-color: var(--green); width: min(28%, 8rem); }
+.reader-pagination { justify-content: space-between; border-top: 1px solid var(--line); }
+.reader-pagination button { padding: .4rem .85rem; border: 1px solid var(--green); color: var(--green); background: var(--surface); border-radius: .3rem; cursor: pointer; }
+.reader-pagination button:hover:not(:disabled) { background: #f1f3ec; }
+.reader-pagination button:disabled { opacity: .58; cursor: default; }
+#reading-area { position: relative; height: clamp(24rem, calc(100dvh - 23rem), 56rem); }
+#reader-message { padding: 1.1rem; margin: 0; }
+foliate-view { display: block; width: 100%; height: 100%; }
+.reader-aside { padding: .95rem; }
+.reader-aside img { display: block; width: auto; max-width: 100%; max-height: 12.5rem; margin: 0 auto .9rem; }
+.reader-aside h2 { font-size: 1.22rem; margin: 0 0 .55rem; }
+#reader-edition { font-size: .9rem; }
+@media (max-width: 45rem) {
+  .reader-layout { grid-template-columns: 1fr; gap: .9rem; }
+  .reader-aside { display: grid; grid-template-columns: minmax(3.5rem, 5rem) 1fr; gap: .9rem; }
+  #reading-area { height: clamp(20rem, 52dvh, 36rem); }
+}

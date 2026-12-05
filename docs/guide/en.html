@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digitization guide · Ukrainian Library</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" href="./" hreflang="uk">
+</head>
+<body class="guide-page">
+  <header class="site-header"><div class="wrap topbar">
+    <a class="brand" href="../en.html"><span class="book-mark" aria-hidden="true"></span>Ukrainian Library</a>
+    <nav class="site-nav" aria-label="Library">
+      <a href="../en.html">Library</a>
+      <a class="current" aria-current="page" href="#pipeline">Digitization guide</a>
+      <a class="language" href="./" hreflang="uk" lang="uk">Українська</a>
+    </nav>
+  </div></header>
+  <main class="wrap guide-shell">
+      <section id="pipeline" class="guide-copy" aria-labelledby="guide-title">
+        <h1 id="guide-title">OCR pipeline guide</h1>
+        <p class="guide-intro">Turn a scanned PDF or DjVu into an ebook with searchable text, illustrations, and page references.</p>
+        <ol id="workflow" class="steps">
+          <li>
+            <h3>Install the tools</h3>
+            <p>Use Python 3.12 and Tesseract with Ukrainian language data. The setup guide covers DjVu support, GPU OCR, local model review, and format validators.</p>
+            <a href="https://github.com/vegasq/books/blob/main/SETUP.md">Read the installation guide</a>
+          </li>
+          <li>
+            <h3>Build an ebook from a scan</h3>
+            <p>Replace the scan path, title, and author with the details for your book. Run these commands from the repository with the virtual environment active.</p>
+            <pre><code>python -m preservation init jobs/example "scan.pdf" --title "Book title" --author "Author" --language uk --facsimile
+python -m preservation run jobs/example</code></pre>
+            <p>Find the files in <code>jobs/example/output/</code>. The facsimile EPUB includes the scanned pages and an OCR text layer.</p>
+          </li>
+          <li id="quality">
+            <h3>Check the illustrations and text</h3>
+            <p>The pipeline crops detected figures and reads the text beneath them. Check page order, captions, and missed illustrations. Compare ambiguous letters such as <code>Ї</code>, <code>І</code>, <code>I</code>, and <code>T</code> against the print, and keep historical spellings.</p>
+            <pre><code>python -m preservation suggest jobs/example
+python -m preservation approve jobs/example CORRECTION_ID
+python -m preservation build jobs/example</code></pre>
+          </li>
+          <li>
+            <h3>Validate before sharing</h3>
+            <p>Use EPUBCheck and the FictionBook schema for strict validation. Open the ebook in a reader to check its contents, captions, footnotes, and illustrations. Credit the source scan and check its terms before sharing an edition.</p>
+            <pre><code>python -m preservation validate jobs/example --strict</code></pre>
+          </li>
+        </ol>
+        <a href="https://github.com/vegasq/books/tree/main/preservation">Pipeline reference</a>
+      </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a href="../en.html">Library</a><a href="https://github.com/vegasq/books">Source on GitHub</a></div></footer>
+</body>
+</html>

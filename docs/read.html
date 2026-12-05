@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Читати уривок · Українська бібліотека</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./reader.css">
+  <script type="module" src="./reader.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap topbar">
+    <a class="brand" href="./"><span class="book-mark" aria-hidden="true"></span><span id="library-name">Українська бібліотека</span></a>
+    <a id="back-link" href="./#books">До каталогу</a>
+  </div></header>
+  <main class="wrap reader-shell">
+    <div class="reader-heading">
+      <div><h1 id="reader-title">Читати уривок</h1><p id="reader-meta"></p></div>
+    </div>
+    <div class="reader-layout">
+      <section class="reading-panel" aria-labelledby="reader-title">
+        <div class="reader-controls">
+          <label for="text-size" id="size-label">Розмір тексту</label>
+          <select id="text-size" disabled>
+            <option value="1" selected>100%</option>
+            <option value="1.15">115%</option>
+            <option value="1.3">130%</option>
+            <option value="1.5">150%</option>
+          </select>
+          <progress id="reading-progress" max="100" value="0" aria-label="Прогрес читання"></progress>
+        </div>
+        <div id="reading-area">
+          <p id="reader-message" role="status">Завантажуємо уривок…</p>
+        </div>
+        <div class="reader-pagination">
+          <button id="previous-page" type="button" disabled>Попередня</button>
+          <button id="next-page" type="button" disabled>Наступна</button>
+        </div>
+      </section>
+      <aside class="reader-aside" hidden>
+        <img id="reader-cover" alt="">
+        <div>
+          <h2 id="downloads-label">Повне видання</h2>
+          <ul class="download-list" id="reader-downloads"></ul>
+          <a id="reader-edition">Відомості про видання</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <noscript><p class="wrap">Для читання уривка потрібен JavaScript. <a href="./#books">Завантажити книжку з каталогу</a>.</p></noscript>
+</body>
+</html>

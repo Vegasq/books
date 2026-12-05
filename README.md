@@ -2,13 +2,15 @@
 
 Digitize scanned Ukrainian books as reflowable EPUB, FB2, and fixed-layout EPUB. The pipeline prepares PDF and DjVu scans, recognizes text locally, crops illustrations, and lets you check historical spellings against the page. Its intermediate results are cached per book.
 
-[Книги](https://vegasq.github.io/books/#books) · [Український посібник](https://vegasq.github.io/books/#pipeline) · [English guide](https://vegasq.github.io/books/en.html#pipeline) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
+[Книги](https://books.mkla.dev/#books) · [Український посібник](https://books.mkla.dev/guide/) · [English guide](https://books.mkla.dev/guide/en.html) · [Detailed installation](SETUP.md) · [Pipeline reference](preservation/README.md)
 
 ## OPDS catalog
 
 Add the [OPDS catalog](https://books.mkla.dev/opds.xml) to an ebook reader to browse the library and download EPUB and FB2 editions.
 
 After editing the book list in `docs/index.html`, run `python scripts/build_opds.py` with the pipeline dependencies installed. Commit the regenerated `docs/opds.xml` alongside the updated book list.
+
+The in-browser reader loads a small excerpt from `docs/previews/`. Run `python scripts/build_preview.py path/to/full.epub docs/previews/release-tag.epub` to generate it from the reflowable EPUB. Use the release tag as the filename and the `book` value in `read.html?book=release-tag`. Full ebooks are downloaded from their GitHub Releases.
 
 ## Quick start
 

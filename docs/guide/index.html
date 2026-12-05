@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Посібник з оцифрування · Українська бібліотека</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" href="./en.html" hreflang="en">
+</head>
+<body class="guide-page">
+  <header class="site-header"><div class="wrap topbar">
+    <a class="brand" href="../"><span class="book-mark" aria-hidden="true"></span>Українська бібліотека</a>
+    <nav class="site-nav" aria-label="Бібліотека">
+      <a href="../">Бібліотека</a>
+      <a class="current" aria-current="page" href="#pipeline">Посібник з оцифрування</a>
+      <a class="language" href="./en.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div></header>
+  <main class="wrap guide-shell">
+      <section id="pipeline" class="guide-copy" aria-labelledby="guide-title">
+        <h1 id="guide-title">Посібник з OCR</h1>
+        <p class="guide-intro">Як перетворити скан PDF або DjVu на електронну книгу з текстом для пошуку, ілюстраціями й посиланнями на сторінки.</p>
+        <ol id="workflow" class="steps">
+          <li>
+            <h3>Установіть інструменти</h3>
+            <p>Потрібні Python 3.12 і Tesseract з українською мовною моделлю. Настанова описує встановлення, підтримку DjVu, розпізнавання на GPU, локальну мовну модель і перевірку форматів.</p>
+            <a href="https://github.com/vegasq/books/blob/main/SETUP.md">Настанова зі встановлення</a>
+          </li>
+          <li>
+            <h3>Створіть видання зі скану</h3>
+            <p>Замініть шлях до скану, назву й ім’я автора даними своєї книги. Виконайте команди в репозиторії з активованим віртуальним середовищем.</p>
+            <pre><code>python -m preservation init jobs/example "scan.pdf" --title "Назва книги" --author "Автор" --language uk --facsimile
+python -m preservation run jobs/example</code></pre>
+            <p>Готові файли з’являться в <code>jobs/example/output/</code>. Факсиміле містить скани сторінок і текстовий шар.</p>
+          </li>
+          <li id="quality">
+            <h3>Звірте ілюстрації й текст</h3>
+            <p>Програма вирізає знайдені ілюстрації та повторно розпізнає текст під ними. Перевірте порядок сторінок, підписи й пропущені зображення. Звіряйте сумнівні літери, зокрема <code>Ї</code>, <code>І</code>, <code>I</code> й <code>T</code>, зі сканом і зберігайте історичний правопис.</p>
+            <pre><code>python -m preservation suggest jobs/example
+python -m preservation approve jobs/example CORRECTION_ID
+python -m preservation build jobs/example</code></pre>
+          </li>
+          <li>
+            <h3>Перевірте файли перед поширенням</h3>
+            <p>Для повної перевірки потрібні EPUBCheck і схема FictionBook. Перегляньте зміст, підписи, виноски та ілюстрації в читалці. Вкажіть джерело скану й перевірте умови його поширення.</p>
+            <pre><code>python -m preservation validate jobs/example --strict</code></pre>
+          </li>
+        </ol>
+        <a href="https://github.com/vegasq/books/tree/main/preservation">Докладно про етапи обробки</a>
+      </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a href="../">Бібліотека</a><a href="https://github.com/vegasq/books">Вихідний код на GitHub</a></div></footer>
+</body>
+</html>

@@ -8,6 +8,7 @@ library/
 *.djvu
 *.djv
 *.epub
+!docs/previews/*.epub
 *.fb2
 *.gguf
 *.onnx

@@ -2,13 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xml:lang="uk">
   <id>https://github.com/Vegasq/books#opds</id>
   <title>Українські книги</title>
-  <updated>2026-12-04T17:43:42Z</updated>
+  <updated>2026-12-05T13:57:38Z</updated>
   <link rel="self" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
     <id>urn:uuid:3da4fbb3-a74e-5af1-aa24-31a545902e7a</id>
     <title>УПА. Українська повстанська армія</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Микола Лебедь</name>
     </author>
@@ -25,7 +25,7 @@
   <entry>
     <id>urn:uuid:f8d9c8f5-ae84-588b-a390-ce0ce7599776</id>
     <title>Про що співають кобзарі</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Олекса Синявський</name>
     </author>
@@ -42,7 +42,7 @@
   <entry>
     <id>urn:uuid:0f906ec5-fc18-549c-a898-5a0aa93108ac</id>
     <title>Історичні пісні українського народу</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Мирослав Січинський</name>
     </author>
@@ -59,7 +59,7 @@
   <entry>
     <id>urn:uuid:224c7877-8db3-5af2-9ce6-47e4ee4e5223</id>
     <title>Яструби</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Іван Ковтун (Юрій Вухналь)</name>
     </author>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:uuid:86e52cfd-4115-592a-b2e6-ec46f147ad81</id>
     <title>Шляхи під сонцем. 10 000 кілометрів</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Олександр Мар’ямов</name>
     </author>
@@ -93,7 +93,7 @@
   <entry>
     <id>urn:uuid:b74d72e0-a1da-5700-ad29-d63cd0e67379</id>
     <title>Антологія української поезії. Том 1</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Василь Атаманюк, Євген Плужник, Фелікс Якубовський (упорядники)</name>
     </author>
@@ -110,7 +110,7 @@
   <entry>
     <id>urn:uuid:16ec841d-17e6-56e9-82eb-63717796f2ea</id>
     <title>Складка. Альманах. Випуск 1</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Володимир Александров (упорядник)</name>
     </author>
@@ -127,7 +127,7 @@
   <entry>
     <id>urn:uuid:0c47df10-e07a-5547-9d09-48ba4e4245a6</id>
     <title>Складка. Альманах. Випуск 2</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Володимир Александров (упорядник)</name>
     </author>
@@ -144,7 +144,7 @@
   <entry>
     <id>urn:uuid:4408872e-5845-500c-9b64-2a5d7c509f69</id>
     <title>Галичанин. Літературний збірник</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Яків Головацький, Богдан Дідицький (редактори)</name>
     </author>
@@ -161,7 +161,7 @@
   <entry>
     <id>urn:uuid:0726948c-2f13-52ca-8018-43e90936fba8</id>
     <title>Проміння погроз</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Михайль Семенко</name>
     </author>
@@ -178,7 +178,7 @@
   <entry>
     <id>urn:uuid:a4b937b9-f792-5b99-939c-65d0b526ab65</id>
     <title>Скарби віків. Українські легенди</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Клим Поліщук</name>
     </author>
@@ -195,7 +195,7 @@
   <entry>
     <id>urn:uuid:30bd7914-8007-5aa1-a5b5-edfb17b80963</id>
     <title>Воєнко. Із записної книжки</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Клим Поліщук</name>
     </author>
@@ -212,7 +212,7 @@
   <entry>
     <id>urn:uuid:1c03cac3-9beb-5e0c-8ef4-a49ca11a6e9f</id>
     <title>Запорожська слава</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Адріан Кащенко</name>
     </author>
@@ -229,7 +229,7 @@
   <entry>
     <id>urn:uuid:ce1e6739-f14c-5801-8f23-4293cc4bd25d</id>
     <title>Гайдамаки</title>
-    <updated>2026-12-04T17:43:42Z</updated>
+    <updated>2026-12-05T13:57:38Z</updated>
     <author>
       <name>Тарас Шевченко</name>
     </author>
@@ -242,5 +242,22 @@
     <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/haidamaky-1920/haidamaky-1920.epub" type="application/epub+zip" title="EPUB"/>
     <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/haidamaky-1920/haidamaky-1920.fb2" type="application/x-fictionbook+xml" title="FB2"/>
     <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/haidamaky-1920/haidamaky-1920-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
+  </entry>
+  <entry>
+    <id>urn:uuid:3ef5fab3-c288-5caf-bb3b-b1e2023c0ab5</id>
+    <title>Чекає нас велика річ</title>
+    <updated>2026-12-05T13:57:38Z</updated>
+    <author>
+      <name>Богдан Лепкий</name>
+    </author>
+    <summary type="text">Віденське видання з ілюстраціями та портретами гетьманів.</summary>
+    <dc:language>uk</dc:language>
+    <dc:issued>1916</dc:issued>
+    <link rel="alternate" href="https://github.com/Vegasq/bucket/releases/tag/chekaie-nas-velyka-rich-1916" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/chekaie-nas-velyka-rich-1916.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://raw.githubusercontent.com/Vegasq/books/main/docs/covers/chekaie-nas-velyka-rich-1916.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/chekaie-nas-velyka-rich-1916/chekaie-nas-velyka-rich-1916.epub" type="application/epub+zip" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/chekaie-nas-velyka-rich-1916/chekaie-nas-velyka-rich-1916.fb2" type="application/x-fictionbook+xml" title="FB2"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/Vegasq/bucket/releases/download/chekaie-nas-velyka-rich-1916/chekaie-nas-velyka-rich-1916-facsimile.epub" type="application/epub+zip" title="Факсиміле EPUB"/>
   </entry>
 </feed>

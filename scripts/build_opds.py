@@ -58,7 +58,7 @@ def add_book(feed, book, updated, seen):
     atom(entry, "updated", updated)
     atom(atom(entry, "author"), "name", author)
     atom(entry, "summary", details, type="text")
-    etree.SubElement(entry, f"{{{DCTERMS}}}language").text = "uk"
+    etree.SubElement(entry, f"{{{DCTERMS}}}language").text = book.get("data-language", "uk")
     etree.SubElement(entry, f"{{{DCTERMS}}}issued").text = year
     atom(entry, "link", rel="alternate", href=edition_url, type="text/html")
 

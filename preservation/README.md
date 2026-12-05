@@ -60,11 +60,13 @@ Source pages use the numbering of the PDF or DjVu beginning at 1. Logical pages 
 | **labels** | Map logical pages to printed folio labels. |
 | **plates**, **documents**, **omit** | Full-page illustrations, full-page facsimiles alongside OCR, and pages kept only in the fixed-layout edition. |
 | **verse** | Logical pages that keep OCR line breaks and use gaps between lines to group stanzas. |
-| **illustrations** | Figure entries per logical page. Set **box** for the picture, **ocr_below** to reread text below it, and optional **caption_box** or **caption** for selectable captions. |
+| **illustrations** | Figure entries per logical page. Set **box** for the picture, **ocr_below** to reread text below it, and optional **caption_box** or **caption** for selectable captions. **rotate** turns the exported picture counterclockwise in 90-degree steps. |
 | **auto_figures** | Detect illustration regions automatically. Defaults to **true**. |
 | **auto_images** | Retain a full scan in the reflowable edition when very little text was detected. Defaults to **true**. |
 
 Relative paths in **book.json** are resolved from the job directory. **ocr.input_max_pixels** optionally limits the long edge of the image sent to OCR. The original scan is still used for the facsimile. Use **ocr.page_languages** or **ocr.page_modes** to override Tesseract language codes or segmentation modes for individual logical pages. The default language models on this machine include Ukrainian, Russian, Polish, German, and English. The bundled PaddleOCR model recognizes East Slavic text and English.
+
+For pre-reform Russian print, we used Iskra’s `orus` model for the 1860 Markevych edition. Place the trained data in your Tesseract data directory and set **ocr.tesseract_language** to `orus`. [Iskra historical Russian model](https://github.com/AButon-8/iskra_ocr/tree/02f34dc42af9f78d022848e83e103b182c9af134)
 
 Preparing scans and recognizing pages write checkpoints incrementally. A changed source or changed OCR settings create a new cache. Review decisions identify the specific OCR pass they were made against. If an OCR pass changes, recheck those decisions against the refreshed review before using them. This protects the accepted text from being applied at old offsets.
 

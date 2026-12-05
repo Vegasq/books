@@ -185,10 +185,14 @@ def prepare_book(job, scans, folder, lines, illustrations, figure_ocr):
     assets={}
     page_lookup={page["page"]:page for page in scans["pages"]}
 
-    def add_asset(name,page,region=None):
+    def add_asset(name,page,region=None,rotation=0):
         info=page_lookup[page]
         with Image.open(folder/info["file"]) as original:
             current=crop(original,region) if region is not None else original
+            if rotation:
+                if rotation % 90:
+                    raise BookError("Illustration rotation must be a multiple of 90 degrees.")
+                current=current.rotate(rotation,expand=True)
             assets[name]=jpeg(current,quality,max_image)[0]
         return name
 
@@ -240,7 +244,7 @@ def prepare_book(job, scans, folder, lines, illustrations, figure_ocr):
             before = [line for line in page_lines if line["box"][1] < top]
             page_lines = [line for line in page_lines if line["box"][1] >= top]
             page_blocks.extend(text_blocks(figure_reading_order(before), words, job.language, n in verse_pages))
-            image=add_asset(f"figure-{n:04}-{j+1}.jpg",n,region["box"])
+            image=add_asset(f"figure-{n:04}-{j+1}.jpg",n,region["box"],int(region.get("rotate",0)))
             caption=captions[j]
             page_blocks.append({"image":image,"marks":[],"caption":caption,"alt":caption or default_alt})
         if regions:
